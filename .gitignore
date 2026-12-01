@@ -1,0 +1,15 @@
+build*/
+out/
+compile_commands.json
+
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+*.aof
+
+.env
+.env.*
+*.pem
+*.key
