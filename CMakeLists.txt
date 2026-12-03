@@ -19,7 +19,11 @@ endif()
 
 set(WARNINGS -Wall -Wextra -Wpedantic -Werror)
 
-add_library(kv_core src/version.cpp)
+add_library(kv_core
+  src/version.cpp
+  src/socket.cpp
+  src/echo.cpp
+)
 target_include_directories(kv_core PUBLIC include)
 target_compile_options(kv_core PRIVATE ${WARNINGS})
 
@@ -38,7 +42,10 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(unit_tests tests/version_test.cpp)
+add_executable(unit_tests
+  tests/version_test.cpp
+  tests/echo_test.cpp
+)
 target_link_libraries(unit_tests PRIVATE kv_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
